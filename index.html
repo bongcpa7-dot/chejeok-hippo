@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>쾌적하마 | 에어컨 청소 전문 대행 서비스</title>
+<meta name="description" content="가정부터 빌딩까지, 에어컨 완전 분해 청소 전문 서비스. B2C·B2B 모두 검증된 전문가가 방문합니다.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--primary:#2563EB;--primary-dark:#1d4ed8;--dark:#0A0A0A;--white:#fff;--gray-50:#f9fafb;--gray-100:#f3f4f6;--gray-200:#e5e7eb;--gray-300:#d1d5db;--gray-400:#9ca3af;--gray-500:#6b7280;--gray-600:#4b5563;--gray-700:#374151;--gray-800:#1f2937;--gray-900:#111827}
+html{scroll-behavior:smooth}
+body{font-family:'Pretendard',system-ui,-apple-system,sans-serif;color:var(--dark);background:var(--white);line-height:1.6;overflow-x:hidden}
+a{text-decoration:none;color:inherit}
+button{cursor:pointer;border:none;background:none;font-family:inherit}
+ul{list-style:none}
+img{max-width:100%;display:block}
+.container{max-width:1200px;margin:0 auto;padding:0 20px}
+/* --- Animations --- */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes bounce{0%,100%{transform:translateY(0) translateX(-50%)}50%{transform:translateY(10px) translateX(-50%)}}
+/* 기본: 콘텐츠 보이게. JS가 .js-ready 추가하면 그때만 애니메이션 적용 */
+.anim{opacity:1;transform:none}
+.js-ready .anim{opacity:0;transform:translateY(30px);transition:opacity .6s,transform .6s}
+.js-ready .anim.visible{opacity:1;transform:translateY(0)}
+.js-ready .anim-d1{transition-delay:.1s}.js-ready .anim-d2{transition-delay:.2s}.js-ready .anim-d3{transition-delay:.3s}.js-ready .anim-d4{transition-delay:.4s}
+
+/* === HEADER === */
+.header{position:fixed;top:0;left:0;right:0;width:100%;z-index:100;background:#fff;border-bottom:1px solid var(--gray-100);-webkit-transform:translateZ(0);transform:translateZ(0)}
+.header.scrolled{box-shadow:0 1px 10px rgba(0,0,0,.06)}
+.header .container{display:flex;align-items:center;justify-content:space-between;height:64px}
+.logo{font-size:1.5rem;font-weight:800;color:var(--dark)}
+.nav{display:flex;align-items:center;gap:32px}
+.nav a{font-size:.875rem;font-weight:500;color:var(--gray-600);transition:color .2s}.nav a:hover{color:var(--dark)}
+.btn-primary{display:inline-flex;align-items:center;padding:10px 24px;background:var(--primary);color:#fff;font-size:.875rem;font-weight:600;border-radius:9999px;transition:background .2s}.btn-primary:hover{background:var(--primary-dark)}
+.btn-outline{display:inline-flex;align-items:center;padding:10px 24px;border:2px solid var(--dark);color:var(--dark);font-size:.875rem;font-weight:600;border-radius:9999px;transition:all .2s}.btn-outline:hover{background:var(--dark);color:#fff}
+.btn-outline-white{display:inline-flex;align-items:center;padding:10px 24px;border:2px solid #fff;color:#fff;font-size:.875rem;font-weight:600;border-radius:9999px;transition:all .2s}.btn-outline-white:hover{background:#fff;color:var(--dark)}
+/* 햄버거 버튼 */
+.hamburger{display:none;width:48px;height:48px;padding:0;position:relative;z-index:200;-webkit-tap-highlight-color:rgba(0,0,0,.1);cursor:pointer}
+.hamburger span{display:block;width:22px;height:2.5px;background:var(--dark);border-radius:2px;position:absolute;left:13px;transition:all .3s ease}
+.hamburger span:nth-child(1){top:16px}
+.hamburger span:nth-child(2){top:23px}
+.hamburger span:nth-child(3){top:30px}
+body.menu-open .hamburger span:nth-child(1){top:23px;transform:rotate(45deg)}
+body.menu-open .hamburger span:nth-child(2){opacity:0}
+body.menu-open .hamburger span:nth-child(3){top:23px;transform:rotate(-45deg)}
+/* 모바일 메뉴 오버레이 (어두운 배경) */
+.mobile-overlay{display:none;position:fixed;top:0;left:0;right:0;bottom:0;background:rgba(0,0,0,.4);z-index:150}
+body.menu-open .mobile-overlay{display:block}
+/* 모바일 메뉴 패널 */
+.mobile-menu{position:fixed;top:0;right:-100%;width:80%;max-width:320px;height:100%;background:#fff;z-index:160;padding:90px 0 40px;overflow-y:auto;-webkit-overflow-scrolling:touch;transition:right .3s ease;box-shadow:-4px 0 20px rgba(0,0,0,.1)}
+body.menu-open .mobile-menu{right:0}
+.mobile-menu a{display:block;padding:18px 28px;font-size:1.05rem;font-weight:600;color:var(--dark);border-bottom:1px solid var(--gray-100)}
+.mobile-menu a:active{background:var(--gray-50)}
+.mobile-menu .btn-primary{display:block;text-align:center;margin:24px 20px 0;padding:16px;font-size:1rem;border-bottom:none;border-radius:9999px}
+@media(max-width:1023px){.nav,.header .btn-primary{display:none}.hamburger{display:block}}
+
+/* === HERO === */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:100px 20px 60px;position:relative;background:var(--white)}
+.hero::before{content:'';position:absolute;inset:0;opacity:.03;background-image:radial-gradient(circle at 1px 1px,var(--dark) 1px,transparent 0);background-size:40px 40px}
+.hero-inner{position:relative;text-align:center;max-width:700px}
+.hero .badge{display:inline-block;padding:6px 16px;background:var(--gray-100);color:var(--gray-600);font-size:.875rem;font-weight:500;border-radius:9999px;margin-bottom:32px;animation:fadeUp .5s both}
+.hero h1{font-size:clamp(2.2rem,6vw,4.2rem);font-weight:800;line-height:1.2;letter-spacing:-.02em;animation:fadeUp .6s .1s both}
+.hero h1 span{color:var(--primary)}
+.hero p{margin-top:24px;font-size:clamp(1rem,2.5vw,1.25rem);color:var(--gray-500);line-height:1.7;animation:fadeUp .6s .2s both}
+.hero-btns{margin-top:40px;display:flex;flex-wrap:wrap;justify-content:center;gap:16px;animation:fadeUp .6s .3s both}
+.scroll-indicator{position:absolute;bottom:32px;left:50%;animation:bounce 1.5s infinite}
+.scroll-indicator div{width:24px;height:40px;border:2px solid var(--gray-300);border-radius:9999px;display:flex;justify-content:center;padding-top:8px}
+.scroll-indicator div::after{content:'';width:4px;height:8px;background:var(--gray-400);border-radius:4px}
+
+/* === TRUST BAR === */
+.trust-bar{background:var(--dark);padding:60px 20px}
+.trust-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:32px;text-align:center}
+.trust-grid .num{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;color:#fff}
+.trust-grid .label{margin-top:8px;font-size:.875rem;color:var(--gray-400)}
+@media(max-width:640px){.trust-grid{grid-template-columns:repeat(2,1fr)}}
+
+/* === SECTION COMMON === */
+.section{padding:96px 20px}
+.section-gray{background:var(--gray-50)}
+.section-dark{background:var(--dark)}
+.section-title{text-align:center;margin-bottom:56px}
+.section-title h2{font-size:clamp(1.8rem,4vw,2.5rem);font-weight:800;color:var(--dark)}
+.section-dark .section-title h2{color:#fff}
+.section-title p{margin-top:16px;font-size:1.125rem;color:var(--gray-500)}
+
+/* === PAIN POINT === */
+.pain-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+.pain-card{background:var(--gray-50);border-radius:16px;padding:32px;text-align:center;transition:box-shadow .3s}.pain-card:hover{box-shadow:0 8px 30px rgba(0,0,0,.08)}
+.pain-icon{width:64px;height:64px;margin:0 auto 20px;background:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.pain-card h3{font-size:1.125rem;font-weight:700;margin-bottom:8px}
+.pain-card p{font-size:.875rem;color:var(--gray-500)}
+.pain-resolve{text-align:center;margin-top:48px;font-size:1.25rem;font-weight:700;color:var(--primary)}
+@media(max-width:768px){.pain-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.pain-grid{grid-template-columns:1fr}}
+
+/* === BEFORE AFTER === */
+.ba-tabs{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-bottom:40px}
+.ba-tab{padding:10px 20px;border-radius:9999px;font-size:.875rem;font-weight:500;background:#fff;color:var(--gray-600);transition:all .2s}.ba-tab.active{background:var(--dark);color:#fff}
+.ba-slider-wrap{max-width:720px;margin:0 auto;position:relative;border-radius:16px;overflow:hidden;aspect-ratio:16/10;background:var(--gray-200);user-select:none}
+.ba-side{position:absolute;inset:0;display:flex;align-items:center;justify-content:center}
+.ba-before{background:var(--gray-300)}.ba-after{background:#fff}
+.ba-side p:first-child{font-size:1.25rem;font-weight:700;margin-bottom:8px}
+.ba-before p:first-child{color:var(--gray-600)}.ba-after p:first-child{color:var(--primary)}
+.ba-side p:last-child{font-size:.875rem;color:var(--gray-500)}
+.ba-handle{position:absolute;top:0;bottom:0;width:3px;background:var(--primary);pointer-events:none}
+.ba-handle-circle{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:40px;height:40px;background:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 2px 10px rgba(37,99,235,.4)}
+.ba-range{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize}
+.ba-badges{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:24px}
+.ba-badge{padding:4px 12px;background:rgba(37,99,235,.1);color:var(--primary);font-size:.875rem;font-weight:500;border-radius:9999px}
+
+/* === SERVICE SPLIT === */
+.split-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.split-card{position:relative;border-radius:24px;padding:48px;overflow:hidden;transition:box-shadow .3s}.split-card:hover{box-shadow:0 12px 40px rgba(0,0,0,.1)}
+.split-card.b2c{background:var(--gray-50)}
+.split-card.b2b{background:var(--dark)}
+.split-watermark{position:absolute;top:24px;right:24px;font-size:5rem;font-weight:800;opacity:.06;line-height:1}
+.split-card.b2b .split-watermark{color:#fff}
+.split-badge{display:inline-block;padding:4px 12px;font-size:.75rem;font-weight:600;border-radius:9999px;margin-bottom:16px}
+.split-card.b2c .split-badge{background:rgba(37,99,235,.1);color:var(--primary)}
+.split-card.b2b .split-badge{background:rgba(255,255,255,.1);color:#fff}
+.split-card h3{font-size:clamp(1.4rem,3vw,1.8rem);font-weight:700;margin-bottom:16px;line-height:1.3}
+.split-card.b2b h3{color:#fff}
+.split-features{margin-bottom:32px}
+.split-features li{display:flex;align-items:center;gap:8px;color:var(--gray-500);margin-bottom:8px;font-size:.9rem}
+.split-card.b2b .split-features li{color:var(--gray-400)}
+.check-icon{width:16px;height:16px;flex-shrink:0}
+@media(max-width:768px){.split-grid{grid-template-columns:1fr}}
+
+/* === PROCESS === */
+.process-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:32px;position:relative}
+.process-line{display:none;position:absolute;top:48px;left:10%;right:10%;height:2px;background:var(--gray-200)}
+@media(min-width:1024px){.process-line{display:block}}
+.step{text-align:center;position:relative}
+.step-circle{width:96px;height:96px;margin:0 auto 24px;background:var(--gray-50);border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid var(--gray-200);position:relative;z-index:2}
+.step-num{font-size:.75rem;font-weight:700;color:var(--primary);letter-spacing:.1em}
+.step h3{font-size:1.125rem;font-weight:700;margin-top:8px}
+.step p{margin-top:8px;font-size:.875rem;color:var(--gray-500);line-height:1.5}
+@media(max-width:1023px){.process-grid{grid-template-columns:repeat(2,1fr)}.process-grid .step:last-child{grid-column:span 2;max-width:300px;margin:0 auto}}
+@media(max-width:480px){.process-grid{grid-template-columns:1fr}.process-grid .step:last-child{grid-column:span 1}}
+
+/* === PRICING === */
+.pricing-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;max-width:960px;margin:0 auto}
+.price-card{position:relative;border-radius:16px;padding:32px;background:#fff;transition:box-shadow .3s}.price-card:hover{box-shadow:0 8px 30px rgba(0,0,0,.08)}
+.price-card.popular{background:var(--dark);color:#fff;ring:2px solid var(--primary);outline:2px solid var(--primary)}
+.price-card .pop-badge{position:absolute;top:-12px;left:50%;transform:translateX(-50%);padding:4px 16px;background:var(--primary);color:#fff;font-size:.75rem;font-weight:700;border-radius:9999px}
+.price-card h3{font-size:1.125rem;font-weight:700;margin-bottom:16px}
+.price-card .price{font-size:2.5rem;font-weight:800;margin-bottom:24px}
+.price-card .price small{font-size:1rem;font-weight:400;color:var(--gray-500)}
+.price-card.popular .price small{color:var(--gray-300)}
+.price-card ul{margin-bottom:32px}
+.price-card ul li{display:flex;align-items:center;gap:8px;font-size:.875rem;color:var(--gray-500);margin-bottom:12px}
+.price-card.popular ul li{color:var(--gray-300)}
+.price-card .card-btn{display:block;text-align:center;padding:12px;border-radius:9999px;font-weight:600;transition:all .2s}
+.price-card .card-btn{background:var(--gray-100);color:var(--dark)}.price-card .card-btn:hover{background:var(--gray-200)}
+.price-card.popular .card-btn{background:var(--primary);color:#fff}.price-card.popular .card-btn:hover{background:var(--primary-dark)}
+.pricing-note{text-align:center;margin-top:32px;font-size:.875rem;color:var(--gray-400)}
+@media(max-width:768px){.pricing-grid{grid-template-columns:1fr;max-width:400px}}
+
+/* === REVIEW === */
+.review-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.review-card{background:var(--gray-50);border-radius:16px;padding:32px}
+.stars{display:flex;gap:4px;margin-bottom:16px}
+.star{width:16px;height:16px}
+.review-card .text{font-size:.875rem;color:var(--gray-600);line-height:1.6;margin-bottom:24px}
+.review-card .meta{display:flex;justify-content:space-between;align-items:center}
+.review-card .name{font-size:.875rem;font-weight:600}
+.review-card .type{font-size:.75rem;color:var(--gray-400);background:var(--gray-200);padding:4px 8px;border-radius:9999px}
+.review-dots{display:flex;justify-content:center;gap:8px;margin-top:40px}
+.review-dot{width:12px;height:12px;border-radius:50%;background:var(--gray-300);transition:background .2s;cursor:pointer}.review-dot.active{background:var(--primary)}
+@media(max-width:768px){.review-grid{grid-template-columns:1fr}}
+
+/* === CLOSING CTA === */
+.closing{padding:96px 20px;background:var(--dark);text-align:center}
+.closing h2{font-size:clamp(1.8rem,4vw,2.8rem);font-weight:800;color:#fff;line-height:1.3}
+.closing p{margin-top:24px;color:var(--gray-400);font-size:1.125rem}
+.closing .btn-primary{margin-top:40px;padding:16px 40px;font-size:1.125rem}
+
+/* === FOOTER === */
+.footer{background:var(--dark);color:#fff;padding:64px 20px}
+.footer-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:40px}
+.footer h3{font-size:1.25rem;font-weight:800;margin-bottom:16px}
+.footer h4{font-size:.875rem;font-weight:600;margin-bottom:16px;color:var(--gray-200)}
+.footer p,.footer a,.footer li{font-size:.875rem;color:var(--gray-400);line-height:1.8}
+.footer a:hover{color:#fff}
+.footer-bottom{margin-top:48px;padding-top:32px;border-top:1px solid rgba(255,255,255,.1);display:flex;flex-wrap:wrap;justify-content:space-between;gap:16px;font-size:.75rem;color:var(--gray-500)}
+.footer-copy{text-align:center;margin-top:24px;font-size:.75rem;color:var(--gray-600)}
+@media(max-width:768px){.footer-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:480px){.footer-grid{grid-template-columns:1fr}}
+
+/* === FLOATING === */
+.floating{position:fixed;bottom:24px;right:24px;z-index:90;display:flex;flex-direction:column;gap:12px}
+.floating a{width:56px;height:56px;border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 15px rgba(0,0,0,.15);transition:transform .2s}.floating a:hover{transform:scale(1.1)}
+.float-kakao{background:#FEE500}
+.float-phone{background:var(--primary)}
+
+/* === SUB PAGES === */
+.page{display:none;padding-top:64px;min-height:100vh}
+.page.active{display:block}
+.page-hero{padding:80px 20px;text-align:center;background:var(--gray-50)}
+.page-hero.dark{background:var(--dark)}.page-hero.dark h1,.page-hero.dark p{color:#fff}
+.page-hero .badge{display:inline-block;padding:6px 16px;background:var(--gray-100);color:var(--gray-600);font-size:.875rem;font-weight:500;border-radius:9999px;margin-bottom:24px}
+.page-hero.dark .badge{background:rgba(255,255,255,.1);color:rgba(255,255,255,.8)}
+.page-hero h1{font-size:clamp(2rem,5vw,3rem);font-weight:800}
+.page-hero p{margin-top:16px;color:var(--gray-500);font-size:1.125rem}
+
+/* sub-page grids */
+.sub-grid-2{display:grid;grid-template-columns:repeat(2,1fr);gap:24px}
+.sub-grid-3{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.sub-grid-4{display:grid;grid-template-columns:repeat(4,1fr);gap:20px}
+@media(max-width:768px){.sub-grid-2,.sub-grid-3,.sub-grid-4{grid-template-columns:1fr}}
+.sub-card{background:var(--gray-50);border-radius:16px;padding:32px;text-align:center;transition:box-shadow .3s}.sub-card:hover{box-shadow:0 8px 30px rgba(0,0,0,.08)}
+.sub-card .icon-wrap{width:64px;height:64px;margin:0 auto 16px;background:#fff;border-radius:12px;display:flex;align-items:center;justify-content:center;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.sub-card h3{font-size:1.125rem;font-weight:700;margin-bottom:8px}
+.sub-card p{font-size:.875rem;color:var(--gray-500);line-height:1.6}
+
+/* FAQ */
+.faq-list{max-width:720px;margin:0 auto}
+.faq-item{border-bottom:1px solid var(--gray-200)}
+.faq-q{display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-size:1rem;font-weight:600;cursor:pointer;width:100%;text-align:left}
+.faq-q svg{flex-shrink:0;transition:transform .3s}
+.faq-q.open svg{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .3s,padding .3s;font-size:.9rem;color:var(--gray-500);line-height:1.7}
+.faq-a.open{max-height:200px;padding-bottom:20px}
+
+/* CONTACT FORM */
+.contact-grid{display:grid;grid-template-columns:1fr 320px;gap:40px;max-width:960px;margin:0 auto}
+@media(max-width:768px){.contact-grid{grid-template-columns:1fr}}
+.form-group{margin-bottom:20px}
+.form-group label{display:block;font-size:.875rem;font-weight:600;margin-bottom:8px}
+.form-group input,.form-group select,.form-group textarea{width:100%;padding:12px 16px;border:1px solid var(--gray-200);border-radius:12px;font-size:.9rem;font-family:inherit;transition:border-color .2s;outline:none}
+.form-group input:focus,.form-group select:focus,.form-group textarea:focus{border-color:var(--primary)}
+.form-group textarea{resize:vertical;min-height:100px}
+.radio-group{display:flex;gap:16px}
+.radio-group label{display:flex;align-items:center;gap:8px;font-weight:400;cursor:pointer}
+.radio-group input[type="radio"]{accent-color:var(--primary)}
+.form-submit{width:100%;padding:14px;background:var(--primary);color:#fff;font-size:1rem;font-weight:600;border-radius:12px;border:none;cursor:pointer;transition:background .2s}.form-submit:hover{background:var(--primary-dark)}
+.contact-sidebar{position:sticky;top:100px}
+.sidebar-card{background:var(--gray-50);border-radius:16px;padding:24px;margin-bottom:16px}
+.sidebar-card h4{font-size:.875rem;font-weight:600;margin-bottom:12px}
+.sidebar-card p{font-size:.875rem;color:var(--gray-500);line-height:1.6}
+
+/* Works */
+.work-card{background:#fff;border-radius:16px;overflow:hidden;transition:box-shadow .3s}.work-card:hover{box-shadow:0 8px 30px rgba(0,0,0,.08)}
+.work-thumb{aspect-ratio:4/3;background:var(--gray-200);display:flex;align-items:center;justify-content:center;position:relative}
+.work-thumb .badge-over{position:absolute;top:12px;left:12px;padding:4px 10px;background:var(--primary);color:#fff;font-size:.75rem;font-weight:600;border-radius:9999px}
+.work-info{padding:20px}
+.work-info h3{font-size:1rem;font-weight:700;margin-bottom:4px}
+.work-info p{font-size:.875rem;color:var(--gray-500)}
+
+/* Timeline (about) */
+.timeline{max-width:600px;margin:0 auto;position:relative;padding-left:40px}
+.timeline::before{content:'';position:absolute;left:15px;top:0;bottom:0;width:2px;background:var(--gray-200)}
+.timeline-item{position:relative;margin-bottom:32px}
+.timeline-dot{position:absolute;left:-33px;top:4px;width:20px;height:20px;background:var(--primary);border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 2px var(--primary)}
+.timeline-year{font-size:.875rem;font-weight:700;color:var(--primary);margin-bottom:4px}
+.timeline-text{font-size:.9rem;color:var(--gray-600)}
+
+/* Stats bar */
+.stats-bar{background:var(--primary);padding:48px 20px;border-radius:24px;margin:0 20px}
+.stats-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:32px;text-align:center}
+.stats-grid .num{font-size:2rem;font-weight:800;color:#fff}
+.stats-grid .label{margin-top:4px;font-size:.875rem;color:rgba(255,255,255,.8)}
+@media(max-width:640px){.stats-grid{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="header" id="header">
+<div class="container">
+  <a href="javascript:void(0)" class="logo" onclick="showPage('home')">쾌적하마</a>
+  <nav class="nav">
+    <a href="javascript:void(0)" onclick="showPage('service')">서비스 소개</a>
+    <a href="javascript:void(0)" onclick="showPage('process')">청소 과정</a>
+    <a href="javascript:void(0)" onclick="showPage('works')">시공 사례</a>
+    <a href="javascript:void(0)" onclick="showPage('pricing')">요금 안내</a>
+    <a href="javascript:void(0)" onclick="showPage('about')">회사 소개</a>
+    <a href="javascript:void(0)" onclick="showPage('faq')">FAQ</a>
+  </nav>
+  <a href="javascript:void(0)" class="btn-primary" onclick="showPage('contact')">무료 견적 받기</a>
+  <button class="hamburger" id="hamburgerBtn" type="button" aria-label="메뉴 열기">
+    <span></span><span></span><span></span>
+  </button>
+</div>
+</header>
+
+<!-- 어두운 배경 오버레이 (클릭 시 메뉴 닫기) -->
+<div class="mobile-overlay" id="mobileOverlay"></div>
+
+<!-- 모바일 메뉴 (우측에서 슬라이드) -->
+<nav class="mobile-menu" id="mobileMenu">
+  <a href="javascript:void(0)" data-page="service">서비스 소개</a>
+  <a href="javascript:void(0)" data-page="process">청소 과정</a>
+  <a href="javascript:void(0)" data-page="works">시공 사례</a>
+  <a href="javascript:void(0)" data-page="pricing">요금 안내</a>
+  <a href="javascript:void(0)" data-page="about">회사 소개</a>
+  <a href="javascript:void(0)" data-page="faq">FAQ</a>
+  <a href="javascript:void(0)" data-page="contact" class="btn-primary">무료 견적 받기</a>
+</nav>
+
+<!-- ========== HOME PAGE ========== -->
+<div class="page active" id="page-home">
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-inner">
+    <div class="badge">B2C &middot; B2B 에어컨 청소 전문</div>
+    <h1>에어컨, 켤 때마다<br><span>찝찝하셨죠?</span></h1>
+    <p>전문가가 완전 분해 청소로 새것처럼 되돌려드립니다.<br>가정부터 빌딩까지, 검증된 전문가가 방문합니다.</p>
+    <div class="hero-btns">
+      <a href="javascript:void(0)" class="btn-primary" onclick="showPage('contact')">무료 견적 받기</a>
+      <a href="javascript:void(0)" class="btn-outline" onclick="showPage('process')">청소 과정 보기</a>
+    </div>
+  </div>
+  <div class="scroll-indicator"><div></div></div>
+</section>
+
+<!-- TRUST BAR -->
+<section class="trust-bar">
+  <div class="container">
+    <div class="trust-grid">
+      <div class="anim"><p class="num">12,000+</p><p class="label">누적 시공 건수</p></div>
+      <div class="anim anim-d1"><p class="num">87%</p><p class="label">재방문율</p></div>
+      <div class="anim anim-d2"><p class="num">당일</p><p class="label">예약 가능</p></div>
+      <div class="anim anim-d3"><p class="num">100%</p><p class="label">분해 청소</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PAIN POINT -->
+<section class="section">
+  <div class="container">
+    <div class="section-title anim"><h2>이런 적 없으신가요?</h2><p>방치된 에어컨이 보내는 신호들</p></div>
+    <div class="pain-grid">
+      <div class="pain-card anim">
+        <div class="pain-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 15s1.5 2 4 2 4-2 4-2"/><circle cx="9" cy="9" r=".5" fill="currentColor"/><circle cx="15" cy="9" r=".5" fill="currentColor"/></svg></div>
+        <h3>쿰쿰한 냄새</h3><p>에어컨에서 쿰쿰한 냄새가 난다</p>
+      </div>
+      <div class="pain-card anim anim-d1">
+        <div class="pain-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg></div>
+        <h3>기침 &middot; 재채기</h3><p>에어컨을 켜면 기침·재채기가 난다</p>
+      </div>
+      <div class="pain-card anim anim-d2">
+        <div class="pain-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 000 7h5a3.5 3.5 0 010 7H6"/></svg></div>
+        <h3>전기세 폭탄</h3><p>전기세가 점점 오른다</p>
+      </div>
+      <div class="pain-card anim anim-d3">
+        <div class="pain-icon"><svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M9.09 9a3 3 0 015.83 1c0 2-3 3-3 3"/><circle cx="12" cy="17" r=".5" fill="currentColor"/></svg></div>
+        <h3>어디에 맡기지?</h3><p>청소를 어디에 맡겨야 할지 모르겠다</p>
+      </div>
+    </div>
+    <p class="pain-resolve anim">쾌적하마가 해결합니다.</p>
+  </div>
+</section>
+
+<!-- BEFORE & AFTER -->
+<section class="section section-gray">
+  <div class="container">
+    <div class="section-title anim"><h2>Before &amp; After</h2><p>직접 확인하세요, 이것이 분해 청소입니다</p></div>
+    <div class="ba-tabs" id="baTabs">
+      <button class="ba-tab active" onclick="switchBA('wall',this)">벽걸이형</button>
+      <button class="ba-tab" onclick="switchBA('stand',this)">스탠드형</button>
+      <button class="ba-tab" onclick="switchBA('system',this)">시스템(천장형)</button>
+      <button class="ba-tab" onclick="switchBA('outdoor',this)">실외기</button>
+    </div>
+    <div class="ba-slider-wrap anim">
+      <div class="ba-side ba-before"><div><p>Before</p><p id="baBeforeText">필터 안쪽에 쌓인 곰팡이와 먼지</p></div></div>
+      <div class="ba-side ba-after" id="baAfter" style="clip-path:inset(0 50% 0 0)"><div><p>After</p><p id="baAfterText">완전 분해 후 고압 세척 완료</p></div></div>
+      <div class="ba-handle" id="baHandle" style="left:50%">
+        <div class="ba-handle-circle"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2"><path d="M18 8l4 4-4 4M6 8l-4 4 4 4"/></svg></div>
+      </div>
+      <input type="range" min="0" max="100" value="50" class="ba-range" oninput="moveSlider(this.value)">
+    </div>
+    <div class="ba-badges" id="baBadges">
+      <span class="ba-badge">곰팡이 제거</span><span class="ba-badge">냄새 개선</span><span class="ba-badge">냉방 효율 향상</span>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICE SPLIT -->
+<section class="section">
+  <div class="container">
+    <div class="section-title anim"><h2>어떤 서비스가 필요하신가요?</h2></div>
+    <div class="split-grid">
+      <div class="split-card b2c anim">
+        <div class="split-watermark">B2C</div>
+        <div style="position:relative">
+          <span class="split-badge">가정용</span>
+          <h3>우리 집 에어컨,<br>간편하게</h3>
+          <ul class="split-features">
+            <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>1대부터 당일 방문</li>
+            <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>벽걸이 &middot; 스탠드 &middot; 시스템</li>
+            <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>투명한 가격 &middot; 사후 보장</li>
+          </ul>
+          <a href="javascript:void(0)" class="btn-primary" onclick="showPage('service-home')">가정용 견적 &rarr;</a>
+        </div>
+      </div>
+      <div class="split-card b2b anim anim-d1">
+        <div class="split-watermark">B2B</div>
+        <div style="position:relative">
+          <span class="split-badge">기업용</span>
+          <h3>사무실 &middot; 매장 &middot; 프랜차이즈<br>단체 관리</h3>
+          <ul class="split-features">
+            <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>정기 계약 &middot; 세금계산서 발행</li>
+            <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>다수 에어컨 동시 시공</li>
+            <li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>맞춤 일정 &middot; 전담 매니저</li>
+          </ul>
+          <a href="javascript:void(0)" class="btn-outline-white" onclick="showPage('service-biz')">기업 문의하기 &rarr;</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="section section-gray">
+  <div class="container">
+    <div class="section-title anim"><h2>청소 과정</h2><p>5단계 전문 프로세스로 새것처럼</p></div>
+    <div class="process-grid">
+      <div class="process-line"></div>
+      <div class="step anim"><div class="step-circle"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.5"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div><p class="step-num">STEP 01</p><h3>예약 / 견적</h3><p>온라인·전화로 간편 예약</p></div>
+      <div class="step anim anim-d1"><div class="step-circle"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.5"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></div><p class="step-num">STEP 02</p><h3>방문 / 진단</h3><p>에어컨 상태 꼼꼼 진단</p></div>
+      <div class="step anim anim-d2"><div class="step-circle"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.5"><path d="M14.7 6.3a1 1 0 000 1.4l1.6 1.6a1 1 0 001.4 0l3.77-3.77a6 6 0 01-7.94 7.94l-6.91 6.91a2.12 2.12 0 01-3-3l6.91-6.91a6 6 0 017.94-7.94l-3.76 3.76z"/></svg></div><p class="step-num">STEP 03</p><h3>완전 분해</h3><p>내부 구석구석 접근</p></div>
+      <div class="step anim anim-d3"><div class="step-circle"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.5"><path d="M12 2.69l5.66 5.66a8 8 0 11-11.31 0z"/></svg></div><p class="step-num">STEP 04</p><h3>고압 세척·살균</h3><p>전문 장비 + 항균 처리</p></div>
+      <div class="step anim anim-d4"><div class="step-circle"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.5"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div><p class="step-num">STEP 05</p><h3>조립 / 시운전</h3><p>정상 작동 확인 완료</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section class="section">
+  <div class="container">
+    <div class="section-title anim"><h2>투명한 요금 안내</h2><p>정확한 견적은 무료 상담으로 안내드립니다</p></div>
+    <div class="pricing-grid">
+      <div class="price-card anim">
+        <h3>벽걸이형</h3><p class="price">50,000<small>원~</small></p>
+        <ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>필터 청소</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>열교환기 고압 세척</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>살균·항균 처리</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>시운전 확인</li></ul>
+        <a href="javascript:void(0)" class="card-btn" onclick="showPage('contact')">견적 문의</a>
+      </div>
+      <div class="price-card popular anim anim-d1">
+        <span class="pop-badge">인기</span>
+        <h3>스탠드형</h3><p class="price">80,000<small>원~</small></p>
+        <ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>완전 분해 청소</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>열교환기 세척</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>드레인판 청소</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>살균·항균 처리</li></ul>
+        <a href="javascript:void(0)" class="card-btn" onclick="showPage('contact')">견적 문의</a>
+      </div>
+      <div class="price-card anim anim-d2">
+        <h3>시스템(천장형)</h3><p class="price">100,000<small>원~</small></p>
+        <ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>천장형 분해 청소</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>열교환기 세척</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>드레인 배관 청소</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>살균·항균 처리</li></ul>
+        <a href="javascript:void(0)" class="card-btn" onclick="showPage('contact')">견적 문의</a>
+      </div>
+    </div>
+    <p class="pricing-note">* B2B(기업용)는 수량·정기 계약에 따라 맞춤 견적을 드립니다.</p>
+  </div>
+</section>
+
+<!-- REVIEW -->
+<section class="section section-gray">
+  <div class="container">
+    <div class="section-title anim"><h2>고객 후기</h2><p>쾌적하마를 경험한 고객님의 이야기</p></div>
+    <div class="review-grid" id="reviewGrid">
+      <div class="review-card anim"><div class="stars"><svg class="star" viewBox="0 0 24 24" fill="#2563EB"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg class="star" viewBox="0 0 24 24" fill="#2563EB"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg class="star" viewBox="0 0 24 24" fill="#2563EB"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg class="star" viewBox="0 0 24 24" fill="#2563EB"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg class="star" viewBox="0 0 24 24" fill="#2563EB"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></div><p class="text">"에어컨에서 나던 퀴퀴한 냄새가 완전히 사라졌어요. 분해해서 보여주시니까 확실히 믿음이 가더라고요."</p><div class="meta"><span class="name">김○○</span><span class="type">벽걸이형</span></div></div>
+      <div class="review-card anim anim-d1"><div class="stars"><svg class="star" viewBox="0 0 24 24" fill="#2563EB"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg class="star" viewBox="0 0 24 24" fill="#2563EB"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg class="star" viewBox="0 0 24 24" fill="#2563EB"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg class="star" viewBox="0 0 24 24" fill="#2563EB"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg class="star" viewBox="0 0 24 24" fill="#2563EB"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></div><p class="text">"아이가 있어서 걱정이 많았는데, 친환경 세제 사용하시고 꼼꼼하게 해주셔서 만족합니다."</p><div class="meta"><span class="name">이○○</span><span class="type">스탠드형</span></div></div>
+      <div class="review-card anim anim-d2"><div class="stars"><svg class="star" viewBox="0 0 24 24" fill="#2563EB"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg class="star" viewBox="0 0 24 24" fill="#2563EB"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg class="star" viewBox="0 0 24 24" fill="#2563EB"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg class="star" viewBox="0 0 24 24" fill="#2563EB"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg><svg class="star" viewBox="0 0 24 24" fill="#2563EB"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01z"/></svg></div><p class="text">"사무실 에어컨 10대 정기 계약했는데, 스케줄 맞춰서 알아서 해주시니 너무 편해요."</p><div class="meta"><span class="name">박○○</span><span class="type">시스템(천장형)</span></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CLOSING CTA -->
+<section class="closing">
+  <div class="container anim">
+    <h2>오늘 예약하면,<br>오늘 쾌적해집니다.</h2>
+    <p>무료 견적부터 시작하세요.</p>
+    <a href="javascript:void(0)" class="btn-primary" onclick="showPage('contact')">무료 견적 받기 &rarr;</a>
+  </div>
+</section>
+</div>
+<!-- END HOME -->
+
+<!-- ========== SERVICE PAGE ========== -->
+<div class="page" id="page-service">
+<div class="page-hero"><div class="badge">SERVICE</div><h1>에어컨 청소 서비스</h1><p>가정부터 기업까지, 맞춤형 에어컨 청소 솔루션</p></div>
+<section class="section"><div class="container">
+  <div class="split-grid">
+    <div class="split-card b2c anim"><div class="split-watermark">B2C</div><div style="position:relative"><span class="split-badge">가정용</span><h3>우리 집 에어컨,<br>간편하게 깨끗하게</h3><ul class="split-features"><li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>1대부터 OK</li><li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>완전 분해 청소</li><li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>투명한 가격</li></ul><a href="javascript:void(0)" class="btn-primary" onclick="showPage('service-home')">자세히 보기 &rarr;</a></div></div>
+    <div class="split-card b2b anim anim-d1"><div class="split-watermark">B2B</div><div style="position:relative"><span class="split-badge">기업용</span><h3>사무실 &middot; 매장<br>체계적 관리</h3><ul class="split-features"><li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>정기 계약</li><li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>대량 동시 시공</li><li><svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>세금계산서 발행</li></ul><a href="javascript:void(0)" class="btn-outline-white" onclick="showPage('service-biz')">자세히 보기 &rarr;</a></div></div>
+  </div>
+  <div style="text-align:center;margin-top:48px" class="anim"><a href="javascript:void(0)" class="btn-primary" onclick="showPage('contact')">무료 견적 받기</a></div>
+</div></section>
+</div>
+
+<!-- ========== SERVICE HOME (B2C) ========== -->
+<div class="page" id="page-service-home">
+<div class="page-hero"><div class="badge">B2C &middot; 가정용</div><h1>가정용 에어컨 청소</h1><p>1대부터 당일 방문, 완전 분해 청소로 새것처럼</p></div>
+<section class="section"><div class="container">
+  <div class="section-title"><h2>에어컨 종류별 청소</h2></div>
+  <div class="sub-grid-4">
+    <div class="sub-card"><div class="icon-wrap"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.5"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M12 18v3M8 21h8"/></svg></div><h3>벽걸이형</h3><p>가정에서 가장 많이 사용하는 타입</p></div>
+    <div class="sub-card"><div class="icon-wrap"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.5"><rect x="6" y="2" width="12" height="20" rx="2"/><line x1="10" y1="18" x2="14" y2="18"/></svg></div><h3>스탠드형</h3><p>거실 등 넓은 공간에 적합</p></div>
+    <div class="sub-card"><div class="icon-wrap"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.5"><rect x="2" y="4" width="20" height="6" rx="1"/><path d="M6 10v4M10 10v6M14 10v6M18 10v4"/></svg></div><h3>시스템(천장형)</h3><p>천장 매립형 전문 분해 세척</p></div>
+    <div class="sub-card"><div class="icon-wrap"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="12" r="4"/></svg></div><h3>실외기</h3><p>에너지 효율 회복의 핵심</p></div>
+  </div>
+</div></section>
+<section class="section section-gray"><div class="container">
+  <div class="section-title"><h2>왜 청소해야 할까요?</h2></div>
+  <div class="sub-grid-3">
+    <div class="sub-card"><h3>곰팡이 제거</h3><p>에어컨 내부 곰팡이·세균을 완전히 제거하여 깨끗한 공기를 제공합니다.</p></div>
+    <div class="sub-card"><h3>에너지 절감</h3><p>먼지 제거로 냉방 효율이 향상되어 전기세를 절약할 수 있습니다.</p></div>
+    <div class="sub-card"><h3>쾌적한 공기</h3><p>가족의 건강을 위한 깨끗한 실내 공기를 만들어 드립니다.</p></div>
+  </div>
+</div></section>
+<section class="closing"><div class="container"><h2>우리 집 에어컨, 지금 청소하세요</h2><p>무료 견적으로 시작하세요</p><a href="javascript:void(0)" class="btn-primary" onclick="showPage('contact')">무료 견적 받기 &rarr;</a></div></section>
+</div>
+
+<!-- ========== SERVICE BUSINESS (B2B) ========== -->
+<div class="page" id="page-service-biz">
+<div class="page-hero dark"><div class="badge">B2B &middot; 기업용</div><h1>기업용 에어컨 청소</h1><p>사무실 &middot; 매장 &middot; 프랜차이즈 &middot; 관리사무소</p></div>
+<section class="section"><div class="container">
+  <div class="section-title"><h2>기업 전용 서비스</h2></div>
+  <div class="sub-grid-4">
+    <div class="sub-card"><h3>정기 계약</h3><p>연간 관리 계약으로 체계적인 에어컨 관리</p></div>
+    <div class="sub-card"><h3>세금계산서 발행</h3><p>기업 경비 처리를 위한 깔끔한 세금계산서</p></div>
+    <div class="sub-card"><h3>대량 동시 시공</h3><p>다수 에어컨 한 번에 시공하여 업무 차질 최소화</p></div>
+    <div class="sub-card"><h3>전담 매니저</h3><p>기업별 전담 매니저가 일정 및 관리를 책임</p></div>
+  </div>
+</div></section>
+<section class="section section-gray"><div class="container">
+  <div class="section-title"><h2>정기 관리의 효과</h2></div>
+  <div class="sub-grid-3">
+    <div class="sub-card"><h3 style="color:var(--primary)">최대 30%</h3><p>에너지 절감 효과</p></div>
+    <div class="sub-card"><h3 style="color:var(--primary)">99.9%</h3><p>세균 제거율</p></div>
+    <div class="sub-card"><h3 style="color:var(--primary)">2배</h3><p>에어컨 수명 연장</p></div>
+  </div>
+</div></section>
+<section class="closing"><div class="container"><h2>기업 에어컨, 체계적으로 관리하세요</h2><p>맞춤 견적을 안내해 드립니다</p><a href="javascript:void(0)" class="btn-primary" onclick="showPage('contact')">기업 문의하기 &rarr;</a></div></section>
+</div>
+
+<!-- ========== PROCESS PAGE ========== -->
+<div class="page" id="page-process">
+<div class="page-hero"><div class="badge">PROCESS</div><h1>청소 과정</h1><p>5단계 전문 프로세스로 새것처럼</p></div>
+<section class="section"><div class="container">
+  <div style="max-width:640px;margin:0 auto">
+    <div style="display:flex;gap:24px;margin-bottom:40px;align-items:flex-start" class="anim">
+      <div style="flex-shrink:0;width:56px;height:56px;background:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:1.2rem">01</div>
+      <div><h3 style="font-size:1.25rem;font-weight:700;margin-bottom:8px">예약 / 견적</h3><p style="color:var(--gray-500);line-height:1.7">온라인 폼 또는 전화로 간편하게 예약하세요. 에어컨 종류, 대수, 지역을 알려주시면 빠르게 견적을 안내드립니다.</p></div>
+    </div>
+    <div style="display:flex;gap:24px;margin-bottom:40px;align-items:flex-start" class="anim">
+      <div style="flex-shrink:0;width:56px;height:56px;background:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:1.2rem">02</div>
+      <div><h3 style="font-size:1.25rem;font-weight:700;margin-bottom:8px">방문 / 진단</h3><p style="color:var(--gray-500);line-height:1.7">전문 기사가 약속된 시간에 방문하여 에어컨 상태를 꼼꼼하게 진단합니다. 오염 정도에 따라 최적의 청소 방법을 안내합니다.</p></div>
+    </div>
+    <div style="display:flex;gap:24px;margin-bottom:40px;align-items:flex-start" class="anim">
+      <div style="flex-shrink:0;width:56px;height:56px;background:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:1.2rem">03</div>
+      <div><h3 style="font-size:1.25rem;font-weight:700;margin-bottom:8px">완전 분해</h3><p style="color:var(--gray-500);line-height:1.7">에어컨을 완전 분해하여 필터, 열교환기, 팬, 드레인판 등 내부 부품 구석구석까지 접근합니다.</p></div>
+    </div>
+    <div style="display:flex;gap:24px;margin-bottom:40px;align-items:flex-start" class="anim">
+      <div style="flex-shrink:0;width:56px;height:56px;background:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:1.2rem">04</div>
+      <div><h3 style="font-size:1.25rem;font-weight:700;margin-bottom:8px">고압 세척 &middot; 살균</h3><p style="color:var(--gray-500);line-height:1.7">전문 고압 세척 장비로 열교환기와 각 부품을 세척하고, 인체에 무해한 친환경 세제와 살균제로 항균 처리합니다.</p></div>
+    </div>
+    <div style="display:flex;gap:24px;align-items:flex-start" class="anim">
+      <div style="flex-shrink:0;width:56px;height:56px;background:var(--primary);border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;font-weight:800;font-size:1.2rem">05</div>
+      <div><h3 style="font-size:1.25rem;font-weight:700;margin-bottom:8px">조립 / 시운전</h3><p style="color:var(--gray-500);line-height:1.7">깨끗해진 부품을 원래대로 조립하고, 정상 작동과 냉방 성능을 확인합니다. 작업 전후 사진을 제공해 드립니다.</p></div>
+    </div>
+  </div>
+  <div style="text-align:center;margin-top:56px"><a href="javascript:void(0)" class="btn-primary" onclick="showPage('contact')">무료 견적 받기 &rarr;</a></div>
+</div></section>
+</div>
+
+<!-- ========== WORKS PAGE ========== -->
+<div class="page" id="page-works">
+<div class="page-hero"><div class="badge">WORKS</div><h1>시공 사례</h1><p>쾌적하마의 실제 시공 현장을 확인하세요</p></div>
+<section class="section"><div class="container">
+  <div class="ba-tabs" id="workTabs">
+    <button class="ba-tab active" onclick="filterWorks('all',this)">전체</button>
+    <button class="ba-tab" onclick="filterWorks('wall',this)">벽걸이형</button>
+    <button class="ba-tab" onclick="filterWorks('stand',this)">스탠드형</button>
+    <button class="ba-tab" onclick="filterWorks('system',this)">시스템(천장형)</button>
+    <button class="ba-tab" onclick="filterWorks('outdoor',this)">실외기</button>
+  </div>
+  <div class="sub-grid-3" id="worksGrid">
+    <div class="work-card" data-type="wall"><div class="work-thumb"><span class="badge-over">벽걸이형</span><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--gray-400)" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M5 3l14 18"/></svg></div><div class="work-info"><h3>강남구 아파트 벽걸이 청소</h3><p>곰팡이 제거 · 냄새 개선</p></div></div>
+    <div class="work-card" data-type="stand"><div class="work-thumb"><span class="badge-over">스탠드형</span><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--gray-400)" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M5 3l14 18"/></svg></div><div class="work-info"><h3>서초구 거실 스탠드 청소</h3><p>완전 분해 · 에너지 효율 회복</p></div></div>
+    <div class="work-card" data-type="system"><div class="work-thumb"><span class="badge-over">시스템</span><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--gray-400)" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M5 3l14 18"/></svg></div><div class="work-info"><h3>역삼동 사무실 천장형 10대</h3><p>정기 계약 · 주말 시공</p></div></div>
+    <div class="work-card" data-type="wall"><div class="work-thumb"><span class="badge-over">벽걸이형</span><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--gray-400)" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M5 3l14 18"/></svg></div><div class="work-info"><h3>송파구 신축 아파트 청소</h3><p>입주 전 에어컨 청소</p></div></div>
+    <div class="work-card" data-type="outdoor"><div class="work-thumb"><span class="badge-over">실외기</span><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--gray-400)" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M5 3l14 18"/></svg></div><div class="work-info"><h3>마포구 빌라 실외기 세척</h3><p>열교환 효율 회복</p></div></div>
+    <div class="work-card" data-type="stand"><div class="work-thumb"><span class="badge-over">스탠드형</span><svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="var(--gray-400)" stroke-width="1"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="12" cy="13" r="4"/><path d="M5 3l14 18"/></svg></div><div class="work-info"><h3>분당 카페 스탠드 청소</h3><p>영업시간 외 시공 완료</p></div></div>
+  </div>
+  <div style="text-align:center;margin-top:40px"><a href="javascript:void(0)" class="btn-primary" onclick="showPage('contact')">무료 견적 받기 &rarr;</a></div>
+</div></section>
+</div>
+
+<!-- ========== PRICING PAGE ========== -->
+<div class="page" id="page-pricing">
+<div class="page-hero"><div class="badge">PRICING</div><h1>요금 안내</h1><p>투명한 가격, 확실한 서비스</p></div>
+<section class="section"><div class="container">
+  <div class="pricing-grid">
+    <div class="price-card"><h3>벽걸이형</h3><p class="price">50,000<small>원~</small></p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>필터 청소</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>열교환기 고압 세척</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>살균·항균 처리</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>시운전 확인</li></ul><a href="javascript:void(0)" class="card-btn" onclick="showPage('contact')">견적 문의</a></div>
+    <div class="price-card popular"><span class="pop-badge">인기</span><h3>스탠드형</h3><p class="price">80,000<small>원~</small></p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>완전 분해 청소</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>열교환기 세척</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>드레인판 청소</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>살균·항균 처리</li></ul><a href="javascript:void(0)" class="card-btn" onclick="showPage('contact')">견적 문의</a></div>
+    <div class="price-card"><h3>시스템(천장형)</h3><p class="price">100,000<small>원~</small></p><ul><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>천장형 분해 청소</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>열교환기 세척</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>드레인 배관 청소</li><li><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#2563EB" stroke-width="2"><polyline points="20 6 9 17 4 12"/></svg>살균·항균 처리</li></ul><a href="javascript:void(0)" class="card-btn" onclick="showPage('contact')">견적 문의</a></div>
+  </div>
+  <p class="pricing-note">* 정확한 견적은 에어컨 상태에 따라 달라질 수 있습니다.</p>
+</div></section>
+<section class="section section-gray"><div class="container">
+  <div class="section-title"><h2>모든 요금에 포함된 서비스</h2></div>
+  <div class="sub-grid-4">
+    <div class="sub-card"><h3>완전 분해 세척</h3><p>부품별 분리 후 개별 세척</p></div>
+    <div class="sub-card"><h3>항균·살균 처리</h3><p>전문 살균제로 세균 제거</p></div>
+    <div class="sub-card"><h3>친환경 세제</h3><p>인체에 무해한 세제 사용</p></div>
+    <div class="sub-card"><h3>7일 재시공 보장</h3><p>불만족 시 무료 재시공</p></div>
+  </div>
+</div></section>
+<section class="closing"><div class="container"><h2>기업 맞춤 견적</h2><p>B2B 고객은 수량·정기 계약에 따라 할인된 맞춤 견적을 드립니다.</p><div style="display:flex;gap:16px;justify-content:center;margin-top:32px;flex-wrap:wrap"><a href="javascript:void(0)" class="btn-primary" onclick="showPage('contact')">기업 문의하기</a><a href="javascript:void(0)" class="btn-outline-white" onclick="showPage('service-biz')">기업 서비스 보기</a></div></div></section>
+</div>
+
+<!-- ========== ABOUT PAGE ========== -->
+<div class="page" id="page-about">
+<div class="page-hero"><div class="badge">ABOUT</div><h1>회사 소개</h1><p>쾌적한 공기, 하마처럼 꼼꼼하게</p></div>
+<section class="section"><div class="container">
+  <div style="max-width:640px;margin:0 auto;text-align:center" class="anim">
+    <h2 style="font-size:1.8rem;font-weight:800;margin-bottom:16px">쾌적하마는</h2>
+    <p style="color:var(--gray-500);line-height:1.8;font-size:1.05rem">"쾌적한 공간을 만드는 하마"라는 뜻으로, 에어컨 분해 청소 전문 서비스를 제공합니다. 가정부터 대형 빌딩까지, 모든 공간의 에어컨을 책임지고 관리합니다. 하마처럼 묵직하고 꼼꼼한 서비스로 고객의 쾌적한 일상을 만들어 드립니다.</p>
+  </div>
+</div></section>
+<section class="section section-gray"><div class="container">
+  <div class="section-title"><h2>핵심 가치</h2></div>
+  <div class="sub-grid-3">
+    <div class="sub-card"><h3>전문성</h3><p>체계적인 교육을 받은 전문 기사가 최신 장비로 시공합니다.</p></div>
+    <div class="sub-card"><h3>신뢰</h3><p>투명한 가격, 작업 전후 사진 제공, 7일 재시공 보장으로 신뢰를 쌓습니다.</p></div>
+    <div class="sub-card"><h3>고객 중심</h3><p>고객의 일정에 맞춘 유연한 예약, 친절한 상담으로 만족도를 높입니다.</p></div>
+  </div>
+</div></section>
+<div class="stats-bar"><div class="container"><div class="stats-grid"><div><p class="num">12,000+</p><p class="label">누적 시공 건수</p></div><div><p class="num">50+</p><p class="label">전문 기사</p></div><div><p class="num">수도권 전역</p><p class="label">서비스 지역</p></div></div></div></div>
+<section class="section"><div class="container">
+  <div class="section-title"><h2>연혁</h2></div>
+  <div class="timeline">
+    <div class="timeline-item"><div class="timeline-dot"></div><p class="timeline-year">2024</p><p class="timeline-text">서비스 지역 확대, B2B 정기 관리 서비스 강화</p></div>
+    <div class="timeline-item"><div class="timeline-dot"></div><p class="timeline-year">2023</p><p class="timeline-text">누적 시공 10,000건 돌파</p></div>
+    <div class="timeline-item"><div class="timeline-dot"></div><p class="timeline-year">2022</p><p class="timeline-text">시공 5,000건 돌파, 전문 기사 30명 확보</p></div>
+    <div class="timeline-item"><div class="timeline-dot"></div><p class="timeline-year">2021</p><p class="timeline-text">B2B 기업 서비스 시작</p></div>
+    <div class="timeline-item"><div class="timeline-dot"></div><p class="timeline-year">2020</p><p class="timeline-text">쾌적하마 설립</p></div>
+  </div>
+</div></section>
+<section class="closing"><div class="container"><h2>함께 일할 준비가 되셨나요?</h2><a href="javascript:void(0)" class="btn-primary" style="margin-top:32px" onclick="showPage('contact')">무료 견적 받기 &rarr;</a></div></section>
+</div>
+
+<!-- ========== FAQ PAGE ========== -->
+<div class="page" id="page-faq">
+<div class="page-hero"><div class="badge">FAQ</div><h1>자주 묻는 질문</h1><p>궁금한 점을 빠르게 확인하세요</p></div>
+<section class="section"><div class="container">
+  <div class="faq-list">
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">에어컨 청소는 얼마나 자주 해야 하나요?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-a">일반적으로 1년에 1~2회 청소를 권장합니다. 특히 여름 사용 시작 전에 한 번, 사용 종료 후에 한 번 하시면 에어컨을 깨끗하게 유지할 수 있습니다. 반려동물이 있거나 알레르기가 있는 경우 더 자주 하시는 것이 좋습니다.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">청소 시간은 얼마나 걸리나요?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-a">벽걸이형은 약 1시간, 스탠드형은 약 1.5시간, 시스템(천장형)은 약 2시간 내외 소요됩니다. 오염 상태에 따라 다소 차이가 있을 수 있습니다.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">예약 후 당일 시공이 가능한가요?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-a">일정 상황에 따라 당일 시공이 가능합니다. 다만 원하시는 시간대에 예약하시려면 사전 예약을 권장드립니다.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">청소 후 보증은 있나요?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-a">네, 시공 후 7일 이내에 불만족하시면 무료 재시공을 보장합니다. 고객 만족이 최우선입니다.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">어떤 세제를 사용하나요?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-a">인체에 무해한 친환경 세제를 사용합니다. 아이나 반려동물이 있는 가정에서도 안심하고 이용하실 수 있습니다.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">기업(B2B) 정기 계약은 어떻게 하나요?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-a">전화(1588-0000) 또는 견적 문의 폼을 통해 상담해 주세요. 에어컨 대수, 종류, 희망 주기 등을 알려주시면 맞춤 견적을 안내해 드립니다. 세금계산서 발행도 가능합니다.</div></div>
+    <div class="faq-item"><button class="faq-q" onclick="toggleFaq(this)">실외기도 청소해야 하나요?<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg></button><div class="faq-a">네, 실외기도 중요합니다. 실외기에 먼지와 이물질이 쌓이면 열교환 효율이 떨어져 전기세가 올라가고 에어컨 수명이 단축됩니다. 실내기와 함께 청소하시는 것을 권장합니다.</div></div>
+  </div>
+  <div style="text-align:center;margin-top:48px"><p style="color:var(--gray-500);margin-bottom:16px">더 궁금한 점이 있으신가요?</p><a href="javascript:void(0)" class="btn-primary" onclick="showPage('contact')">문의하기 &rarr;</a></div>
+</div></section>
+</div>
+
+<!-- ========== CONTACT PAGE ========== -->
+<div class="page" id="page-contact">
+<div class="page-hero"><div class="badge">CONTACT</div><h1>견적 &middot; 예약 문의</h1><p>무료 견적을 받아보세요. 빠르게 답변드리겠습니다.</p></div>
+<section class="section"><div class="container">
+  <div class="contact-grid">
+    <form id="contactForm" onsubmit="submitForm(event)">
+      <div class="form-group"><label>이름 *</label><input type="text" name="name" required placeholder="홍길동"></div>
+      <div class="form-group"><label>연락처 *</label><input type="tel" name="phone" required placeholder="010-0000-0000"></div>
+      <div class="form-group"><label>이메일</label><input type="email" name="email" placeholder="example@email.com"></div>
+      <div class="form-group"><label>고객 유형 *</label><div class="radio-group"><label><input type="radio" name="type" value="B2C" checked> 가정용 (B2C)</label><label><input type="radio" name="type" value="B2B"> 기업용 (B2B)</label></div></div>
+      <div class="form-group"><label>에어컨 종류</label><select name="acType"><option value="">선택하세요</option><option>벽걸이형</option><option>스탠드형</option><option>시스템(천장형)</option><option>실외기</option><option>기타</option></select></div>
+      <div class="sub-grid-2" style="gap:16px">
+        <div class="form-group"><label>에어컨 대수</label><input type="number" name="count" min="1" placeholder="1"></div>
+        <div class="form-group"><label>희망 날짜</label><input type="date" name="date"></div>
+      </div>
+      <div class="form-group"><label>지역</label><input type="text" name="region" placeholder="서울 강남구"></div>
+      <div class="form-group"><label>추가 요청사항</label><textarea name="message" placeholder="추가로 알려주실 내용을 입력해 주세요."></textarea></div>
+      <button type="submit" class="form-submit">문의 접수하기</button>
+    </form>
+    <div class="contact-sidebar">
+      <div class="sidebar-card"><h4>전화 상담</h4><p><strong>1588-0000</strong><br>평일 09:00 ~ 18:00<br>토요일 09:00 ~ 14:00</p></div>
+      <div class="sidebar-card"><h4>카카오톡 상담</h4><p><strong>@쾌적하마</strong><br>카카오톡 채널에서 실시간 상담이 가능합니다.</p></div>
+      <div class="sidebar-card"><h4>이메일</h4><p>info@chejeok-hippo.kr</p></div>
+    </div>
+  </div>
+</div></section>
+</div>
+
+<!-- FOOTER (공통) -->
+<footer class="footer" id="mainFooter">
+<div class="container">
+  <div class="footer-grid">
+    <div><h3>쾌적하마</h3><p>에어컨 청소, 이제 하마에게 맡기세요.<br>가정부터 빌딩까지, 검증된 전문가가 방문합니다.</p></div>
+    <div><h4>서비스</h4><ul><li><a href="javascript:void(0)" onclick="showPage('service-home')">가정용 에어컨 청소</a></li><li><a href="javascript:void(0)" onclick="showPage('service-biz')">기업용 에어컨 청소</a></li><li><a href="javascript:void(0)" onclick="showPage('process')">청소 과정</a></li><li><a href="javascript:void(0)" onclick="showPage('pricing')">요금 안내</a></li></ul></div>
+    <div><h4>서비스 지역</h4><p>서울 전 지역 / 경기 전 지역<br>인천 / 수원 / 성남 / 용인<br>기타 지역 문의 가능</p></div>
+    <div><h4>문의</h4><p>대표번호: 1588-0000<br>이메일: info@chejeok-hippo.kr</p><a href="javascript:void(0)" class="btn-outline-white" style="margin-top:12px;font-size:.8rem;padding:8px 16px" onclick="showPage('contact')">무료 견적 문의</a></div>
+  </div>
+  <div class="footer-bottom">
+    <div><p>상호: 쾌적하마 | 대표: 홍길동 | 사업자등록번호: 000-00-00000</p><p>주소: 서울특별시 강남구 테헤란로 000, 0층</p></div>
+    <div style="display:flex;gap:16px"><a href="javascript:void(0)">개인정보처리방침</a><a href="javascript:void(0)">이용약관</a></div>
+  </div>
+  <p class="footer-copy">&copy; 2024 쾌적하마. All rights reserved.</p>
+</div>
+</footer>
+
+<!-- FLOATING BUTTONS -->
+<div class="floating">
+  <a href="javascript:void(0)" class="float-kakao" aria-label="카카오톡 상담"><svg width="28" height="28" viewBox="0 0 24 24" fill="#3C1E1E"><path d="M12 3C6.48 3 2 6.58 2 10.94c0 2.8 1.86 5.27 4.66 6.67-.15.53-.54 1.93-.62 2.23-.1.37.14.37.29.27.12-.08 1.89-1.28 2.65-1.8.67.1 1.34.15 2.02.15 5.52 0 10-3.58 10-7.52S17.52 3 12 3z"/></svg></a>
+  <a href="tel:1588-0000" class="float-phone" aria-label="전화 상담"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07 19.5 19.5 0 01-6-6 19.79 19.79 0 01-3.07-8.67A2 2 0 014.11 2h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L8.09 9.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg></a>
+</div>
+
+<script>
+// === PAGE ROUTING ===
+function showPage(id){
+  document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+  const map={'home':'page-home','service':'page-service','service-home':'page-service-home','service-biz':'page-service-biz','process':'page-process','works':'page-works','pricing':'page-pricing','about':'page-about','faq':'page-faq','contact':'page-contact'};
+  const el=document.getElementById(map[id]||'page-home');
+  if(el)el.classList.add('active');
+  window.scrollTo({top:0,behavior:'auto'});
+  // Close mobile menu
+  closeMobile();
+  // Re-trigger animations
+  setTimeout(function(){
+    if(document.body.classList.contains('js-ready')){observeAll()}
+  },100);
+}
+
+// === MOBILE MENU (addEventListener 방식 — iOS 안정) ===
+function openMobile(){document.body.classList.add('menu-open')}
+function closeMobile(){document.body.classList.remove('menu-open')}
+function toggleMobile(){
+  if(document.body.classList.contains('menu-open')){closeMobile()}else{openMobile()}
+}
+
+// 햄버거 버튼: touchend + click 모두 바인딩 (iOS는 touchend가 더 빠름)
+(function(){
+  var btn=document.getElementById('hamburgerBtn');
+  var overlay=document.getElementById('mobileOverlay');
+  var menu=document.getElementById('mobileMenu');
+  if(!btn||!menu)return;
+
+  var handled=false;
+  btn.addEventListener('touchend',function(e){
+    e.preventDefault();
+    handled=true;
+    toggleMobile();
+  },{passive:false});
+  btn.addEventListener('click',function(){
+    if(handled){handled=false;return}
+    toggleMobile();
+  });
+
+  // 오버레이 클릭 시 닫기
+  if(overlay){
+    overlay.addEventListener('touchend',function(e){e.preventDefault();closeMobile();},{passive:false});
+    overlay.addEventListener('click',function(){closeMobile();});
+  }
+
+  // 메뉴 내부 링크 클릭 시 페이지 이동 + 닫기
+  menu.addEventListener('click',function(e){
+    var link=e.target.closest('a[data-page]');
+    if(link){
+      e.preventDefault();
+      var page=link.getAttribute('data-page');
+      closeMobile();
+      showPage(page);
+    }
+  });
+})();
+
+// === HEADER SCROLL ===
+window.addEventListener('scroll',()=>{document.getElementById('header').classList.toggle('scrolled',window.scrollY>10)});
+
+// === BEFORE/AFTER SLIDER ===
+const baData={wall:{before:'필터 안쪽에 쌓인 곰팡이와 먼지',after:'완전 분해 후 고압 세척 완료',badges:['곰팡이 제거','냄새 개선','냉방 효율 향상']},stand:{before:'열교환기에 쌓인 먼지와 오염물',after:'분해 세척 후 새것 같은 상태',badges:['내부 세균 제거','소음 개선','에너지 절감']},system:{before:'천장형 내부 오염 심각',after:'전문 장비로 완전 세척 완료',badges:['천장 매립형 전문','드레인 청소','전체 분해']},outdoor:{before:'실외기 핀에 쌓인 이물질',after:'고압 세척으로 핀 정리 완료',badges:['열교환 효율 회복','수명 연장','소음 감소']}};
+function switchBA(type,btn){
+  document.querySelectorAll('#baTabs .ba-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('baBeforeText').textContent=baData[type].before;
+  document.getElementById('baAfterText').textContent=baData[type].after;
+  const badges=document.getElementById('baBadges');
+  badges.innerHTML=baData[type].badges.map(b=>'<span class="ba-badge">'+b+'</span>').join('');
+  moveSlider(50);document.querySelector('.ba-range').value=50;
+}
+function moveSlider(v){
+  document.getElementById('baAfter').style.clipPath='inset(0 '+(100-v)+'% 0 0)';
+  document.getElementById('baHandle').style.left=v+'%';
+}
+
+// === WORKS FILTER ===
+function filterWorks(type,btn){
+  document.querySelectorAll('#workTabs .ba-tab').forEach(t=>t.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('#worksGrid .work-card').forEach(c=>{
+    c.style.display=(type==='all'||c.dataset.type===type)?'block':'none';
+  });
+}
+
+// === FAQ ===
+function toggleFaq(btn){
+  const a=btn.nextElementSibling;
+  const isOpen=a.classList.contains('open');
+  // close all
+  document.querySelectorAll('.faq-a').forEach(el=>el.classList.remove('open'));
+  document.querySelectorAll('.faq-q').forEach(el=>el.classList.remove('open'));
+  if(!isOpen){a.classList.add('open');btn.classList.add('open')}
+}
+
+// === CONTACT FORM ===
+function submitForm(e){
+  e.preventDefault();
+  alert('문의가 접수되었습니다. 빠른 시일 내에 연락드리겠습니다.');
+  e.target.reset();
+}
+
+// === SCROLL ANIMATION (IntersectionObserver) ===
+function initAnimations(){
+  // IntersectionObserver가 지원되는 환경에서만 애니메이션 적용
+  if('IntersectionObserver' in window){
+    document.body.classList.add('js-ready');
+    observeAll();
+  }
+  // 미지원 시 .anim CSS 기본값(opacity:1)이 적용되어 모두 보임
+}
+function observeAll(){
+  try{
+    var observer=new IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}
+      });
+    },{threshold:0.05,rootMargin:'0px 0px 50px 0px'});
+    document.querySelectorAll('.anim:not(.visible)').forEach(function(el){observer.observe(el)});
+  }catch(e){
+    // 에러 시 전부 보이게
+    document.querySelectorAll('.anim').forEach(function(el){el.classList.add('visible')});
+  }
+}
+document.addEventListener('DOMContentLoaded',initAnimations);
+</script>
+</body>
+</html>
